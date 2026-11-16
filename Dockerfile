@@ -31,6 +31,9 @@ RUN adduser --system --uid 1001 nextjs
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/package.json ./package.json
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/daily-review-report.mjs ./scripts/daily-review-report.mjs
+COPY --from=builder --chown=nextjs:nodejs /app/lib/locations.ts ./lib/locations.ts
 
 USER nextjs
 
