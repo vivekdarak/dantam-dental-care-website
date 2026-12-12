@@ -21,14 +21,15 @@ const nav = [
 
 const announcements = [
   {
-    title: "Open Day for Aligners",
-    text: "Every 1st & 3rd Saturday, free consultation",
-    href: "/aligner-open-day",
-    cta: "Read More",
+    title: "Still chewing with a missing tooth?",
+    text: "Free individual dentist consultation · Majiwada · 22–30 Jan 2027",
+    mobileText: "Free consultation · Majiwada · 22–30 Jan",
+    href: "/implants-free-consultation",
+    cta: "Book free consultation",
   },
 ];
 
-const announcementDismissedKey = "dantam-campaign-announcement-dismissed";
+const announcementDismissedKey = "dantam-implants-jan-2027-announcement-dismissed";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -69,7 +70,8 @@ export function SiteHeader() {
           <div className="container topbar-inner">
             <Link className="announcement-link" href={announcement.href}>
               <span className="announcement-title">{announcement.title}</span>
-              <span className="announcement-text">{announcement.text}</span>
+              <span className="announcement-text announcement-text-desktop">{announcement.text}</span>
+              <span className="announcement-text announcement-text-mobile">{announcement.mobileText}</span>
               <span className="announcement-cta">{announcement.cta}</span>
             </Link>
             <button

@@ -24,6 +24,7 @@
 
 .announcement-link {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
@@ -31,6 +32,7 @@
   color: #fff;
   text-align: center;
   line-height: 1.35;
+  padding-block: 0.45rem;
 }
 
 .announcement-dismiss {
@@ -57,6 +59,10 @@
 
 .announcement-text {
   color: rgb(255 255 255 / 80%);
+}
+
+.announcement-text-mobile {
+  display: none;
 }
 
 .announcement-cta {
@@ -219,6 +225,14 @@
 
   .announcement-text {
     font-size: 0.76rem;
+  }
+
+  .announcement-text-desktop {
+    display: none;
+  }
+
+  .announcement-text-mobile {
+    display: inline;
   }
 
   .announcement-cta {

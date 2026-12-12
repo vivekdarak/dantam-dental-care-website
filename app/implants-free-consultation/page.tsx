@@ -16,10 +16,34 @@ const dentistBios: Record<string, string> = {
 const campaignDentists = [...team, ...consultants].filter((doctor) => doctor.name in dentistBios);
 const address = "2nd floor (P3), I-Wing Retail, Rustomjee Azziano, near Rustomjee Cambridge School, Majiwada, Thane (W) - 400 601.";
 const mapLink = locations.find((location) => location.slug === "majiwada")?.mapLink || site.mapLink;
+const campaignDescription = "Still chewing with a missing tooth? Book a free individual dentist consultation at Dantam Dental Care, Majiwada, from 22–30 January 2027.";
+const campaignSocialImage = "https://media.goodtimesco.in/t/w_1200,h_630,c_fill,q_82,f_jpg/dantam-dental-care/Hyper-Realistic-Jaw-with-Missing-Molar.png";
 export const metadata: Metadata = {
   title: "Free Missing Tooth & Implant Consultation in Majiwada",
-  description: "Still chewing with a missing tooth? Book a free individual dentist consultation at Dantam Dental Care, Majiwada, from 22–30 January 2027.",
+  description: campaignDescription,
   alternates: { canonical: "/implants-free-consultation" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: "Still chewing with a missing tooth? | Free Implant Consultation",
+    description: campaignDescription,
+    url: "https://dantamdentalcare.com/implants-free-consultation",
+    siteName: site.name,
+    locale: "en_IN",
+    type: "website",
+    images: [{
+      url: campaignSocialImage,
+      width: 1200,
+      height: 630,
+      type: "image/jpeg",
+      alt: "Realistic illustration of a jaw with a missing molar",
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Still chewing with a missing tooth? | Free Implant Consultation",
+    description: campaignDescription,
+    images: [campaignSocialImage],
+  },
 };
 const concerns = [
   [Clock, "Tooth removed a while ago?", "Whether it has been months or years, start by understanding your options today."],
