@@ -59,7 +59,7 @@ export default function ImplantsFreeConsultationPage() {
       <p className="lead">Book a free individual consultation to understand your tooth replacement options and ask whether a dental implant could suit you.</p>
       <div className="pedo-hero-location-details"><p className="pedo-hero-date"><Clock size={16} /><span>{dates}</span></p><p className="pedo-hero-address"><span>{address}</span><a href={mapLink} target="_blank" rel="noreferrer" aria-label="Open Majiwada clinic on Google Maps"><MapPin size={16} /></a></p></div><Actions />
     </div></div></section>
-    <section className="section"><div className="container pedo-registration-module">
+    <section className="section"><div className="container pedo-registration-module implant-registration-module">
       <div className="pedo-promise-card"><div className="eyebrow">The promise</div><div className="pedo-promise-image implant-image-placeholder">
         <OpeninaryImage
           src="/images/Hyper-Realistic-Jaw-with-Missing-Molar.png"
@@ -91,8 +91,7 @@ export default function ImplantsFreeConsultationPage() {
                   src={doctor.image}
                   alt={doctor.name}
                   fill
-                  sizes="(max-width: 600px) 110px, 160px"
-                  style={{ objectFit: "cover", objectPosition: "center top" }}
+                  sizes="(max-width: 760px) 100vw, 160px"
                 />
               </div>
               <div className="implant-dentist-copy">

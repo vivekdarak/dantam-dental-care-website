@@ -18,6 +18,29 @@
   align-self: center;
 }
 
+.implant-registration-module > *,
+.implant-registration-module .pedo-form-header > div,
+.implant-campaign-form .pedo-form-grid,
+.implant-campaign-form .implant-full-field {
+  min-width: 0;
+}
+.implant-registration-module .pedo-promise-image {
+  width: 100%;
+  min-height: 0;
+}
+.implant-campaign-form .implant-full-field {
+  grid-template-columns: minmax(0, 1fr);
+}
+.implant-campaign-form input { min-width: 0; }
+@media (max-width: 900px) {
+  .implant-registration-module {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .implant-campaign-form .pedo-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .implant-dentist-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -38,6 +61,7 @@
   min-height: 230px;
   background: var(--primary-soft);
 }
+.implant-dentist-portrait img { object-fit: cover; object-position: center top; }
 .implant-dentist-copy { padding: 24px; }
 .implant-dentist-copy h3 {
   color: var(--primary);
@@ -59,7 +83,9 @@
 @media (max-width: 980px) {
   .implant-dentist-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 600px) {
-  .implant-dentist-card { grid-template-columns: 110px minmax(0, 1fr); }
+@media (max-width: 760px) {
+  .implant-dentist-card { grid-template-columns: minmax(0, 1fr); }
+  .implant-dentist-portrait { height: 240px; aspect-ratio: auto; min-height: 0; }
+  .implant-dentist-portrait img { object-fit: contain; }
   .implant-dentist-copy { padding: 18px; }
 }
