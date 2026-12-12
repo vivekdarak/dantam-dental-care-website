@@ -15,6 +15,7 @@ const exploreLinks = [
 ];
 
 const patientResourceLinks = [
+  { href: "/implants-free-consultation", label: "Free Implant Consultation" },
   { href: "/aligner-open-day", label: "Open Day for Aligners" },
   { href: "/pedo-dentist-free-consultation", label: "Free Pediatric Consultation" },
   { href: "/patient-instructions", label: "Patient Instructions" },

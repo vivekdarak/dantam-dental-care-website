@@ -2,12 +2,18 @@
 import { ArrowRight, Calendar, Check, Clock, MapPin, MessageCircle, ShieldCheck, Utensils } from "lucide-react";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { locations, site } from "@/lib/site";
+import { OpeninaryImage } from "@/components/openinary-image";
+import { consultants, locations, site, team } from "@/lib/site";
 import { ImplantCampaignForm } from "./implant-campaign-form";
 import "../pedo-dentist-free-consultation/pedo-dentist-campaign.css";
 import "./implant-campaign.css";
 
 const dates = "22–30 January 2027";
+const dentistBios: Record<string, string> = {
+  "Dr. Krushnakumar Modi": "Practising advanced implantology since 2014, with experience in dental implants and full-mouth restorations.",
+  "Dr. Danesh Nair": "Supports specialist treatment planning, with a focus on gum care, periodontal surgery and oral rehabilitation.",
+};
+const campaignDentists = [...team, ...consultants].filter((doctor) => doctor.name in dentistBios);
 const address = "2nd floor (P3), I-Wing Retail, Rustomjee Azziano, near Rustomjee Cambridge School, Majiwada, Thane (W) - 400 601.";
 const mapLink = locations.find((location) => location.slug === "majiwada")?.mapLink || site.mapLink;
 export const metadata: Metadata = {
@@ -54,7 +60,15 @@ export default function ImplantsFreeConsultationPage() {
       <div className="pedo-hero-location-details"><p className="pedo-hero-date"><Clock size={16} /><span>{dates}</span></p><p className="pedo-hero-address"><span>{address}</span><a href={mapLink} target="_blank" rel="noreferrer" aria-label="Open Majiwada clinic on Google Maps"><MapPin size={16} /></a></p></div><Actions />
     </div></div></section>
     <section className="section"><div className="container pedo-registration-module">
-      <div className="pedo-promise-card"><div className="eyebrow">The promise</div><div className="pedo-promise-image implant-image-placeholder" role="img" aria-label="Space reserved for the implant campaign image" />
+      <div className="pedo-promise-card"><div className="eyebrow">The promise</div><div className="pedo-promise-image implant-image-placeholder">
+        <OpeninaryImage
+          src="/images/Hyper-Realistic-Jaw-with-Missing-Molar.png"
+          alt="Realistic illustration of a jaw with a missing molar"
+          fill
+          sizes="(max-width: 900px) 100vw, 48vw"
+          style={{ objectFit: "cover" }}
+        />
+      </div>
         <h2>You’ve adjusted to the gap. Understand your options.</h2><p>After a tooth is removed, life gets busy. You may get used to the gap, chew differently or keep putting off the next appointment. This consultation gives you time with a dentist to discuss your missing tooth, understand your options and get answers to your questions.</p>
         <div className="pedo-promise-points">{["Free individual consultation", "Time for your questions", "Understand replacement options", "Clear next steps, no pressure"].map((point) => <span key={point}><Check size={17} />{point}</span>)}</div>
       </div><div className="pedo-form-container" id="book-free-slot"><ImplantCampaignForm /></div>
@@ -63,6 +77,34 @@ export default function ImplantsFreeConsultationPage() {
     <section className="section"><div className="container pedo-info-grid"><div><div className="eyebrow">Awareness first</div><h2 className="section-title">A missing tooth deserves attention—even when you’ve got used to it.</h2><p>You do not need to have all the answers before visiting. Talk to the dentist about how long the gap has been there, how you chew and what concerns you. An individual assessment is the starting point for understanding whether replacement is appropriate and what it could involve.</p></div><div className="pedo-feature-grid implant-awareness-points">{awarenessPoints.map((point) => <div key={point}><Check size={18} /><span>{point}</span></div>)}</div></div></section>
     <section className="section section-muted"><div className="container"><div className="section-heading-narrow"><div className="eyebrow">Who should attend?</div><h2 className="section-title">For anyone who has been living with a missing tooth.</h2></div><div className="pedo-audience-grid">{audience.map((point) => <article className="pedo-audience-card" key={point}><Check size={18} /><p>{point}</p></article>)}</div></div></section>
     <section className="section"><div className="container pedo-consultation-grid"><div><div className="eyebrow">What happens during the visit?</div><h2 className="section-title">One appointment. Your questions. Clear guidance.</h2><p>This is an individual appointment with the dentist, giving you space to understand your missing tooth and discuss the next steps at your pace.</p></div><ol className="pedo-step-list">{steps.map((step, index) => <li key={step}><span>{index + 1}</span><p>{step}</p></li>)}</ol></div></section>
+    <section className="section section-muted" aria-labelledby="implant-dentists-heading">
+      <div className="container">
+        <div className="section-heading-narrow">
+          <div className="eyebrow">Our dentists</div>
+          <h2 className="section-title" id="implant-dentists-heading">Meet our implant care team</h2>
+        </div>
+        <div className="implant-dentist-grid">
+          {campaignDentists.map((doctor) => (
+            <article className="implant-dentist-card" key={doctor.name}>
+              <div className="implant-dentist-portrait">
+                <OpeninaryImage
+                  src={doctor.image}
+                  alt={doctor.name}
+                  fill
+                  sizes="(max-width: 600px) 110px, 160px"
+                  style={{ objectFit: "cover", objectPosition: "center top" }}
+                />
+              </div>
+              <div className="implant-dentist-copy">
+                <h3>{doctor.name}</h3>
+                <strong>{doctor.role}</strong>
+                <p>{dentistBios[doctor.name]}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
     <section className="section pedo-why-dantam-section"><div className="container pedo-why-dantam-grid"><div className="pedo-why-dantam-copy"><div className="eyebrow">Why Dantam?</div><h2 className="section-title">Missing tooth guidance at Dantam Dental Care, Majiwada.</h2><p>{address}</p><a className="button outline light" href={mapLink} target="_blank" rel="noreferrer"><MapPin size={17} />Open map</a></div><div className="pedo-why-dantam-points">{whyDantam.map(([label, detail]) => <div key={label}><ShieldCheck size={19} /><strong>{label}</strong><span>{detail}</span></div>)}</div></div></section>
     <section className="section"><div className="container pedo-faq-section-grid"><div><div className="eyebrow">Common questions</div><h2 className="section-title">Before you register</h2></div><div className="pedo-faq-list">{faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
     <section className="section pedo-final-cta"><div className="container"><div className="pedo-final-card"><h2>Been putting off that missing tooth?</h2><p>Start with a conversation. Book a free individual dentist consultation at Dantam Dental Care, Majiwada, from {dates}.</p><Actions light /></div></div></section>
