@@ -2,10 +2,14 @@
 import { CalendarCheck, CheckCircle2, RotateCcw, Send } from "lucide-react";
 import { FormEvent, useCallback, useRef, useState } from "react";
 import { CampaignPhoneOtpField } from "@/components/campaign-phone-otp-field";
+import { SelectPicker } from "@/components/select-picker";
 import { implantCampaignDates as dates, implantConcerns, implantExtractionTimings } from "@/lib/implant-campaign";
 export function ImplantCampaignForm() {
   const [registration, setRegistration] = useState<{ name: string; date: string } | null>(null);
   const submittingRef = useRef(false);
+  const [preferredDate, setPreferredDate] = useState("");
+  const [concern, setConcern] = useState("");
+  const [extractionTiming, setExtractionTiming] = useState("");
   const [verifiedPhone, setVerifiedPhone] = useState<string | null>(null);
   const [checkingVerification, setCheckingVerification] = useState(false);
   const [verificationError, setVerificationError] = useState("");
@@ -24,15 +28,19 @@ export function ImplantCampaignForm() {
       const input = event.currentTarget.elements.namedItem("name") as HTMLInputElement;
       input.setCustomValidity("Please enter your name."); input.reportValidity(); return;
     }
-    const selectedDate = dates.find((date) => date.value === data.get("date"));
-    if (!selectedDate) return;
+    const selectedDate = dates.find((date) => date.value === preferredDate);
+    if (!selectedDate) {
+      setVerificationError("Please select your preferred appointment date.");
+      event.currentTarget.querySelector<HTMLButtonElement>(".implant-date-field .select-picker-trigger")?.focus();
+      return;
+    }
     submittingRef.current = true;
     setCheckingVerification(true);
     try {
       const response = await fetch("/api/implants-free-consultation/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, date: selectedDate.value, mobile: verifiedPhone, concern: String(data.get("concern") || ""), extractionTiming: String(data.get("extractionTiming") || "") }),
+        body: JSON.stringify({ name, date: selectedDate.value, mobile: verifiedPhone, concern, extractionTiming }),
       });
       const result = await response.json() as { ok?: boolean; forwarded?: boolean; error?: string };
       if (!response.ok || !result.ok || !result.forwarded) {
@@ -49,10 +57,28 @@ export function ImplantCampaignForm() {
     <p>Choose your preferred date for an individual appointment at our Majiwada clinic. Appointment timing is subject to confirmation by the team.</p>
     {registration ? <div className="implant-preview-result" role="status"><CheckCircle2 size={28} /><h3>Registration received</h3><p>Thank you, {registration.name}. Your preferred date is {registration.date}.</p><p>Our team will call or WhatsApp you to confirm your appointment at the Majiwada clinic.</p><button className="button outline" type="button" onClick={() => setRegistration(null)}><RotateCcw size={16} />Back to form</button></div> : <>
       <fieldset className="pedo-form-grid implant-registration-fields" disabled={checkingVerification}>
-        <label className="implant-full-field">Preferred date *<select name="date" required defaultValue=""><option value="" disabled>Select preferred date</option>{dates.map((date) => <option key={date.value} value={date.value}>{date.label}</option>)}</select></label>
+        <SelectPicker
+          label="Preferred date *"
+          value={preferredDate}
+          options={[{ value: "", label: "Select preferred date" }, ...dates]}
+          onChange={(value) => { setPreferredDate(value); setVerificationError(""); }}
+          className="implant-full-field implant-date-field"
+        />
         <label className="implant-full-field">Your name *<input name="name" autoComplete="name" required maxLength={100} placeholder="Full name" onChange={(event) => event.target.setCustomValidity("")} /></label>
-        <label className="implant-full-field">Main concern<select name="concern" defaultValue=""><option value="">Select main concern (optional)</option>{implantConcerns.map((concern) => <option key={concern}>{concern}</option>)}</select></label>
-        <label className="implant-full-field">When was the tooth removed?<select name="extractionTiming" defaultValue=""><option value="">Select duration (optional)</option>{implantExtractionTimings.map((duration) => <option key={duration}>{duration}</option>)}</select></label>
+        <SelectPicker
+          label="Main concern"
+          value={concern}
+          options={[{ value: "", label: "Select main concern (optional)" }, ...implantConcerns.map((value) => ({ value, label: value }))]}
+          onChange={setConcern}
+          className="implant-full-field"
+        />
+        <SelectPicker
+          label="When was the tooth removed?"
+          value={extractionTiming}
+          options={[{ value: "", label: "Select duration (optional)" }, ...implantExtractionTimings.map((value) => ({ value, label: value }))]}
+          onChange={setExtractionTiming}
+          className="implant-full-field"
+        />
         <CampaignPhoneOtpField apiBase="/api/implants-free-consultation/otp" onVerifiedPhoneChange={handleVerifiedPhoneChange} disabled={checkingVerification} />
       </fieldset><button className="button primary" type="submit" disabled={!verifiedPhone || checkingVerification}><Send size={17} />{checkingVerification ? "Submitting…" : "Confirm free consultation"}</button>
       {verificationError && <p className="form-status error" role="alert">{verificationError}</p>}
