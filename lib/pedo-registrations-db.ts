@@ -38,7 +38,7 @@ function getPool() {
   return global.dantamPedoPool;
 }
 
-export async function getOtpRequestStats(phoneNumber: string) {
+export async function getOtpRequestStats(phoneNumber: string, purpose = OTP_PURPOSE) {
   const result = await getPool().query<{
     request_count: string;
     latest_created_at: Date | null;
@@ -53,7 +53,7 @@ export async function getOtpRequestStats(phoneNumber: string) {
       AND purpose = $3
       AND created_at > now() - interval '24 hours'
     `,
-    [OTP_COUNTRY_CODE, phoneNumber, OTP_PURPOSE],
+    [OTP_COUNTRY_CODE, phoneNumber, purpose],
   );
 
   return {
@@ -68,6 +68,7 @@ export async function insertOtpRequest(input: {
   expiresAt: Date;
   requestIpHash: string | null;
   userAgent: string | null;
+  purpose?: string;
 }) {
   const result = await getPool().query<{ id: string }>(
     `
@@ -89,7 +90,7 @@ export async function insertOtpRequest(input: {
       OTP_COUNTRY_CODE,
       input.phoneNumber,
       whatsappNumber(input.phoneNumber),
-      OTP_PURPOSE,
+      input.purpose ?? OTP_PURPOSE,
       input.otpHash,
       OTP_MAX_ATTEMPTS,
       input.expiresAt,
@@ -101,7 +102,7 @@ export async function insertOtpRequest(input: {
   return Number(result.rows[0].id);
 }
 
-export async function getLatestOtpRequest(phoneNumber: string) {
+export async function getLatestOtpRequest(phoneNumber: string, purpose = OTP_PURPOSE) {
   const result = await getPool().query<OtpRequestRow>(
     `
       SELECT id, phone_number, otp_hash, attempt_count, max_attempts, expires_at, verified_at, created_at
@@ -112,7 +113,7 @@ export async function getLatestOtpRequest(phoneNumber: string) {
       ORDER BY created_at DESC
       LIMIT 1
     `,
-    [OTP_COUNTRY_CODE, phoneNumber, OTP_PURPOSE],
+    [OTP_COUNTRY_CODE, phoneNumber, purpose],
   );
 
   return result.rows[0] || null;

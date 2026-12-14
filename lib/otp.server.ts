@@ -75,12 +75,13 @@ export function createVerificationCookieValue(input: {
   phoneNumber: string;
   otpRequestId: number;
   verifiedAt?: number;
+  purpose?: string;
 }) {
   const now = input.verifiedAt || Date.now();
   const payload: VerificationCookiePayload = {
     countryCode: OTP_COUNTRY_CODE,
     phoneNumber: input.phoneNumber,
-    purpose: OTP_PURPOSE,
+    purpose: input.purpose ?? OTP_PURPOSE,
     otpRequestId: input.otpRequestId,
     verifiedAt: now,
     expiresAt: now + COOKIE_TTL_SECONDS * 1000,
@@ -89,8 +90,8 @@ export function createVerificationCookieValue(input: {
   return `${encodedPayload}.${sign(encodedPayload)}`;
 }
 
-export function readVerificationCookie(request: NextRequest) {
-  const cookieValue = request.cookies.get(COOKIE_NAME)?.value;
+export function readVerificationCookie(request: NextRequest, cookieName = COOKIE_NAME, purpose = OTP_PURPOSE) {
+  const cookieValue = request.cookies.get(cookieName)?.value;
   if (!cookieValue) return null;
 
   const [encodedPayload, signature] = cookieValue.split(".");
@@ -102,7 +103,7 @@ export function readVerificationCookie(request: NextRequest) {
     const payload = JSON.parse(Buffer.from(encodedPayload, "base64url").toString("utf8")) as VerificationCookiePayload;
     if (
       payload.countryCode !== OTP_COUNTRY_CODE ||
-      payload.purpose !== OTP_PURPOSE ||
+      payload.purpose !== purpose ||
       !isValidPhone(payload.phoneNumber) ||
       !Number.isFinite(payload.otpRequestId) ||
       payload.expiresAt < Date.now()
@@ -115,8 +116,8 @@ export function readVerificationCookie(request: NextRequest) {
   }
 }
 
-export function setVerificationCookie(response: NextResponse, value: string) {
-  response.cookies.set(COOKIE_NAME, value, {
+export function setVerificationCookie(response: NextResponse, value: string, cookieName = COOKIE_NAME) {
+  response.cookies.set(cookieName, value, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
